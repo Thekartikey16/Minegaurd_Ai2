@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { Shield, Eye, EyeOff, ArrowRight, AlertCircle, Activity, BarChart3, Search, Layout } from 'lucide-react';
+import { Shield, Eye, EyeOff, ArrowRight, AlertCircle, Activity, BarChart3, Search, Layout, Landmark, Lock } from 'lucide-react';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Admin', email: 'admin@mineguard.gov.in', password: 'admin123', color: '#1E3A5F', icon: '⚡' },
-  { role: 'Inspector', email: 'inspector@mineguard.gov.in', password: 'inspector123', color: '#2C5282', icon: '🔍' },
-  { role: 'Mine Operator', email: 'operator@coalmine.com', password: 'operator123', color: '#E8A838', icon: '⛏️' },
-  { role: 'Auditor', email: 'auditor@mineguard.gov.in', password: 'auditor123', color: '#805AD5', icon: '📋' },
+  { role: 'Admin', email: 'admin@mineguard.gov.in', password: 'admin123', color: '#0d47a1', icon: '⚡' },
+  { role: 'Inspector', email: 'inspector@mineguard.gov.in', password: 'inspector123', color: '#1565c0', icon: '🔍' },
+  { role: 'Mine Operator', email: 'operator@coalmine.com', password: 'operator123', color: '#FF9933', icon: '⛏️' },
+  { role: 'Auditor', email: 'auditor@mineguard.gov.in', password: 'auditor123', color: '#7b1fa2', icon: '📋' },
 ];
 
 const FEATURES = [
@@ -47,6 +47,9 @@ export default function LoginPage() {
 
   return (
     <div style={styles.wrapper}>
+      {/* Tricolor top bar */}
+      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 4, background: 'linear-gradient(90deg, #FF9933 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138808 66.66%)', zIndex: 100 }} />
+
       {/* Left panel — branding */}
       <div className="hidden lg:flex" style={styles.leftPanel}>
         {/* Animated background orbs */}
@@ -58,13 +61,19 @@ export default function LoginPage() {
         <div style={styles.gridOverlay} />
 
         <div style={styles.leftContent}>
+          {/* Government badge */}
+          <div style={styles.govBadge}>
+            <Landmark style={{ width: 14, height: 14, color: '#FF9933' }} />
+            <span>Government of India — Ministry of Coal</span>
+          </div>
+
           {/* Logo */}
           <div style={styles.logoSection}>
             <div style={styles.logoBox}>
               <Shield style={{ width: 28, height: 28, color: 'white' }} />
             </div>
             <div>
-              <h1 style={styles.logoTitle}>MineGuard AI</h1>
+              <h1 style={styles.logoTitle}>MineGuard <span style={{ color: '#FF9933' }}>AI</span></h1>
               <p style={styles.logoSubtitle}>Smart Governance Platform</p>
             </div>
           </div>
@@ -93,7 +102,7 @@ export default function LoginPage() {
               return (
                 <div key={i} style={styles.featureCard}>
                   <div style={styles.featureIconBox}>
-                    <Icon style={{ width: 16, height: 16, color: '#E8A838' }} />
+                    <Icon style={{ width: 16, height: 16, color: '#FF9933' }} />
                   </div>
                   <div>
                     <p style={styles.featureLabel}>{item.label}</p>
@@ -104,11 +113,13 @@ export default function LoginPage() {
             })}
           </div>
 
-          {/* Footer badge */}
+          {/* Footer badges */}
           <div style={styles.footerBadge}>
             <span style={styles.sihBadge}>SIH 2026</span>
             <span style={styles.footerDot}>•</span>
             <span style={styles.footerText}>Directorate General of Mines Safety</span>
+            <span style={styles.footerDot}>•</span>
+            <span style={styles.footerText}>CMR-2017</span>
           </div>
         </div>
       </div>
@@ -118,19 +129,43 @@ export default function LoginPage() {
         <div style={styles.rightContent}>
           {/* Mobile logo */}
           <div className="lg:hidden" style={styles.mobileLogo}>
-            <div style={{ ...styles.logoBox, width: 40, height: 40 }}>
-              <Shield style={{ width: 20, height: 20, color: 'white' }} />
-            </div>
-            <div>
-              <h1 style={{ fontSize: 20, fontWeight: 700, color: '#1A202C' }}>MineGuard AI</h1>
-              <p style={{ fontSize: 12, color: '#718096' }}>Smart Governance Platform</p>
+            <div style={{
+              height: 4, background: 'linear-gradient(90deg, #FF9933 33%, transparent 33%, transparent 66%, #138808 66%)',
+              borderRadius: 2, marginBottom: 20, width: '100%',
+            }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center' }}>
+              <div style={{ ...styles.logoBox, width: 40, height: 40 }}>
+                <Shield style={{ width: 20, height: 20, color: 'white' }} />
+              </div>
+              <div>
+                <h1 style={{ fontSize: 20, fontWeight: 700, color: '#0a1929' }}>MineGuard <span style={{ color: '#FF9933' }}>AI</span></h1>
+                <p style={{ fontSize: 12, color: '#546e7a' }}>Smart Governance Platform</p>
+              </div>
             </div>
           </div>
 
           {/* Sign In Card */}
           <div style={styles.signInCard}>
+            {/* Card top accent */}
+            <div style={{
+              height: 3, background: 'linear-gradient(90deg, #0d47a1, #1565c0, #FF9933)',
+              borderRadius: '10px 10px 0 0', margin: '-36px -32px 24px -32px',
+              marginTop: -36, marginLeft: -32, marginRight: -32,
+            }} />
+
             <div style={styles.signInHeader}>
-              <h2 style={styles.signInTitle}>Welcome Back</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                <div style={{
+                  width: 36, height: 36, borderRadius: 10,
+                  background: 'linear-gradient(135deg, #0d47a1, #1565c0)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <Lock style={{ width: 16, height: 16, color: 'white' }} />
+                </div>
+                <div>
+                  <h2 style={styles.signInTitle}>Secure Login</h2>
+                </div>
+              </div>
               <p style={styles.signInSubtitle}>Sign in to access the compliance monitoring system</p>
             </div>
 
@@ -143,17 +178,17 @@ export default function LoginPage() {
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div>
-                <label style={styles.label}>Email Address</label>
+                <label style={styles.label}>Official Email Address</label>
                 <input
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   style={styles.input}
-                  placeholder="Enter your email"
+                  placeholder="Enter your government email"
                   required
                   onFocus={e => {
-                    e.target.style.borderColor = '#1E3A5F';
-                    e.target.style.boxShadow = '0 0 0 3px rgba(30, 58, 95, 0.08)';
+                    e.target.style.borderColor = '#0d47a1';
+                    e.target.style.boxShadow = '0 0 0 3px rgba(13, 71, 161, 0.08)';
                   }}
                   onBlur={e => {
                     e.target.style.borderColor = '#E2E8F0';
@@ -173,8 +208,8 @@ export default function LoginPage() {
                     placeholder="Enter your password"
                     required
                     onFocus={e => {
-                      e.target.style.borderColor = '#1E3A5F';
-                      e.target.style.boxShadow = '0 0 0 3px rgba(30, 58, 95, 0.08)';
+                      e.target.style.borderColor = '#0d47a1';
+                      e.target.style.boxShadow = '0 0 0 3px rgba(13, 71, 161, 0.08)';
                     }}
                     onBlur={e => {
                       e.target.style.borderColor = '#E2E8F0';
@@ -200,17 +235,17 @@ export default function LoginPage() {
                   cursor: loading ? 'not-allowed' : 'pointer',
                 }}
                 onMouseEnter={e => {
-                  if (!loading) e.target.style.background = 'linear-gradient(135deg, #152A45 0%, #1E3A5F 100%)';
+                  if (!loading) e.target.style.background = 'linear-gradient(135deg, #0a3270 0%, #0d47a1 100%)';
                 }}
                 onMouseLeave={e => {
-                  e.target.style.background = 'linear-gradient(135deg, #1E3A5F 0%, #2C5282 100%)';
+                  e.target.style.background = 'linear-gradient(135deg, #0d47a1 0%, #1565c0 100%)';
                 }}
               >
                 {loading ? (
                   <div style={styles.spinner} />
                 ) : (
                   <>
-                    Sign In
+                    Sign In to Portal
                     <ArrowRight style={{ width: 18, height: 18 }} />
                   </>
                 )}
@@ -222,7 +257,7 @@ export default function LoginPage() {
           <div style={styles.demoSection}>
             <div style={styles.demoHeader}>
               <div style={styles.demoLine} />
-              <span style={styles.demoTitle}>Quick Access</span>
+              <span style={styles.demoTitle}>Quick Access — Demo</span>
               <div style={styles.demoLine} />
             </div>
 
@@ -233,12 +268,12 @@ export default function LoginPage() {
                   onClick={() => handleDemoLogin(account)}
                   style={styles.demoCard}
                   onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = '#CBD5E0';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.06)';
+                    e.currentTarget.style.borderColor = '#90caf9';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(13, 71, 161, 0.08)';
                     e.currentTarget.style.transform = 'translateY(-1px)';
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = '#EDF2F7';
+                    e.currentTarget.style.borderColor = '#eeeeee';
                     e.currentTarget.style.boxShadow = 'none';
                     e.currentTarget.style.transform = 'translateY(0)';
                   }}
@@ -300,7 +335,7 @@ const styles = {
     width: '52%',
     position: 'relative',
     overflow: 'hidden',
-    background: 'linear-gradient(160deg, #0B1120 0%, #0F172A 35%, #162544 65%, #0F172A 100%)',
+    background: 'linear-gradient(160deg, #0a1929 0%, #0d2137 35%, #132f4c 65%, #0a1929 100%)',
   },
 
   orbOne: {
@@ -308,7 +343,7 @@ const styles = {
     width: 500,
     height: 500,
     borderRadius: '50%',
-    background: 'radial-gradient(circle, rgba(232, 168, 56, 0.12) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(255, 153, 51, 0.1) 0%, transparent 70%)',
     top: '10%',
     left: '20%',
     animation: 'float1 12s ease-in-out infinite',
@@ -319,7 +354,7 @@ const styles = {
     width: 400,
     height: 400,
     borderRadius: '50%',
-    background: 'radial-gradient(circle, rgba(49, 130, 206, 0.1) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(13, 71, 161, 0.12) 0%, transparent 70%)',
     bottom: '10%',
     right: '10%',
     animation: 'float2 15s ease-in-out infinite',
@@ -330,7 +365,7 @@ const styles = {
     width: 300,
     height: 300,
     borderRadius: '50%',
-    background: 'radial-gradient(circle, rgba(128, 90, 213, 0.08) 0%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(19, 136, 8, 0.06) 0%, transparent 70%)',
     top: '60%',
     left: '5%',
     animation: 'float3 18s ease-in-out infinite',
@@ -358,6 +393,22 @@ const styles = {
     margin: '0 auto',
   },
 
+  govBadge: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+    padding: '5px 14px',
+    background: 'rgba(255, 153, 51, 0.08)',
+    border: '1px solid rgba(255, 153, 51, 0.15)',
+    borderRadius: 6,
+    fontSize: 11,
+    fontWeight: 600,
+    color: 'rgba(255, 153, 51, 0.8)',
+    letterSpacing: '0.03em',
+    marginBottom: 24,
+    alignSelf: 'flex-start',
+  },
+
   /* Logo */
   logoSection: {
     display: 'flex',
@@ -369,11 +420,11 @@ const styles = {
     width: 52,
     height: 52,
     borderRadius: 16,
-    background: 'linear-gradient(135deg, #E8A838 0%, #D4922A 100%)',
+    background: 'linear-gradient(135deg, #FF9933 0%, #E8A838 100%)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    boxShadow: '0 8px 24px rgba(232, 168, 56, 0.25)',
+    boxShadow: '0 8px 24px rgba(255, 153, 51, 0.25)',
   },
   logoTitle: {
     fontSize: 26,
@@ -385,7 +436,7 @@ const styles = {
   logoSubtitle: {
     fontSize: 13,
     fontWeight: 500,
-    color: 'rgba(232, 168, 56, 0.7)',
+    color: 'rgba(255, 153, 51, 0.7)',
     letterSpacing: '0.04em',
     textTransform: 'uppercase',
   },
@@ -403,7 +454,7 @@ const styles = {
     marginBottom: 20,
   },
   heroAccent: {
-    background: 'linear-gradient(135deg, #E8A838, #F6C66B)',
+    background: 'linear-gradient(135deg, #FF9933, #F6C66B)',
     WebkitBackgroundClip: 'text',
     WebkitTextFillColor: 'transparent',
     backgroundClip: 'text',
@@ -437,7 +488,7 @@ const styles = {
     width: 32,
     height: 32,
     borderRadius: 8,
-    background: 'rgba(232, 168, 56, 0.1)',
+    background: 'rgba(255, 153, 51, 0.1)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -459,6 +510,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: 10,
+    flexWrap: 'wrap',
   },
   sihBadge: {
     padding: '4px 10px',
@@ -485,7 +537,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '40px 32px',
-    background: 'linear-gradient(180deg, #FAFBFC 0%, #F1F5F9 100%)',
+    background: 'linear-gradient(180deg, #FAFBFC 0%, #f5f5f5 100%)',
     position: 'relative',
     minHeight: '100vh',
   },
@@ -496,34 +548,30 @@ const styles = {
   },
 
   mobileLogo: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 32,
-    justifyContent: 'center',
+    marginBottom: 24,
   },
 
   /* Sign In Card */
   signInCard: {
     background: 'white',
-    borderRadius: 20,
-    border: '1px solid rgba(226, 232, 240, 0.8)',
-    boxShadow: '0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03)',
+    borderRadius: 12,
+    border: '1px solid #e0e0e0',
+    boxShadow: '0 4px 24px rgba(0, 0, 0, 0.06)',
     padding: '36px 32px',
+    overflow: 'hidden',
   },
   signInHeader: {
-    marginBottom: 28,
+    marginBottom: 24,
   },
   signInTitle: {
-    fontSize: 26,
+    fontSize: 22,
     fontWeight: 700,
-    color: '#0F172A',
+    color: '#0a1929',
     letterSpacing: '-0.02em',
-    marginBottom: 6,
   },
   signInSubtitle: {
-    fontSize: 14,
-    color: '#94A3B8',
+    fontSize: 13,
+    color: '#90a4ae',
     lineHeight: 1.5,
   },
 
@@ -531,11 +579,11 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: 8,
-    background: '#FEF2F2',
-    border: '1px solid #FECACA',
-    color: '#DC2626',
+    background: '#FFEBEE',
+    border: '1px solid #ef9a9a',
+    color: '#C62828',
     padding: '12px 16px',
-    borderRadius: 10,
+    borderRadius: 8,
     marginBottom: 20,
     fontSize: 13,
   },
@@ -544,7 +592,7 @@ const styles = {
     display: 'block',
     fontSize: 12,
     fontWeight: 600,
-    color: '#64748B',
+    color: '#546e7a',
     marginBottom: 8,
     textTransform: 'uppercase',
     letterSpacing: '0.06em',
@@ -554,11 +602,11 @@ const styles = {
     width: '100%',
     padding: '12px 16px',
     border: '1.5px solid #E2E8F0',
-    borderRadius: 10,
+    borderRadius: 8,
     fontSize: 14,
     fontFamily: "'Inter', system-ui, sans-serif",
-    color: '#1A202C',
-    background: '#FAFBFC',
+    color: '#1a1a2e',
+    background: '#fafafa',
     outline: 'none',
     transition: 'all 0.15s ease',
   },
@@ -570,7 +618,7 @@ const styles = {
     transform: 'translateY(-50%)',
     background: 'none',
     border: 'none',
-    color: '#94A3B8',
+    color: '#90a4ae',
     cursor: 'pointer',
     padding: 4,
     display: 'flex',
@@ -581,8 +629,8 @@ const styles = {
   submitBtn: {
     width: '100%',
     padding: '14px 24px',
-    borderRadius: 12,
-    background: 'linear-gradient(135deg, #1E3A5F 0%, #2C5282 100%)',
+    borderRadius: 10,
+    background: 'linear-gradient(135deg, #0d47a1 0%, #1565c0 100%)',
     color: 'white',
     fontSize: 15,
     fontWeight: 600,
@@ -593,7 +641,7 @@ const styles = {
     justifyContent: 'center',
     gap: 10,
     transition: 'all 0.2s ease',
-    boxShadow: '0 4px 14px rgba(30, 58, 95, 0.25)',
+    boxShadow: '0 4px 14px rgba(13, 71, 161, 0.25)',
     marginTop: 4,
   },
 
@@ -619,12 +667,12 @@ const styles = {
   demoLine: {
     flex: 1,
     height: 1,
-    background: 'linear-gradient(90deg, transparent, #E2E8F0, transparent)',
+    background: 'linear-gradient(90deg, transparent, #e0e0e0, transparent)',
   },
   demoTitle: {
     fontSize: 11,
     fontWeight: 700,
-    color: '#94A3B8',
+    color: '#90a4ae',
     textTransform: 'uppercase',
     letterSpacing: '0.1em',
     whiteSpace: 'nowrap',
@@ -641,8 +689,8 @@ const styles = {
     gap: 10,
     padding: '12px 14px',
     background: 'white',
-    border: '1px solid #EDF2F7',
-    borderRadius: 12,
+    border: '1px solid #eeeeee',
+    borderRadius: 10,
     cursor: 'pointer',
     transition: 'all 0.2s ease',
     textAlign: 'left',
@@ -650,7 +698,7 @@ const styles = {
   demoAvatar: {
     width: 34,
     height: 34,
-    borderRadius: 10,
+    borderRadius: 8,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -662,16 +710,14 @@ const styles = {
   demoRole: {
     fontSize: 13,
     fontWeight: 600,
-    color: '#1E293B',
+    color: '#0a1929',
     marginBottom: 1,
   },
   demoEmail: {
     fontSize: 10,
-    color: '#94A3B8',
+    color: '#90a4ae',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
 };
-
-
